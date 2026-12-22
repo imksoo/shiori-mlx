@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULTS = {
     "model": "mlx-community/gemma-4-31b-it-8bit",
     "draft": "mlx-community/gemma-4-31B-it-assistant-bf16",
-    "api_key_file": "~/.config/gemma4-mac-engine/api-key",
+    "api_key_file": "~/.config/shiori-mlx/api-key",
     "port": 8801,
 }
 _ENV = {

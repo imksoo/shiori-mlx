@@ -1,7 +1,10 @@
-# gemma4-mac-engine
+# Shiori 栞
 
-A single-model, OpenAI-compatible inference server for **Gemma 4 31B** on
-Apple Silicon, built on [MLX](https://github.com/ml-explore/mlx),
+**Pick up where you left off.**
+
+Shiori is a single-model, OpenAI-compatible inference server for
+**Gemma 4 31B** on Apple Silicon, built for long contexts and local-first AI.
+It is built on [MLX](https://github.com/ml-explore/mlx),
 [MLX-VLM](https://github.com/Blaizzy/mlx-vlm) and parts of
 [oMLX](https://github.com/jundot/omlx).
 
@@ -12,9 +15,9 @@ a stable machine, low SSD wear, then speed.
 ## What it does
 
 - **MTP speculative decoding** with the Gemma 4 assistant drafter (draft width 16).
-- **KV reuse across requests**: prefixes are kept in RAM and on SSD (with a
-  disk budget and write-rate ledger), so repeated long prompts skip most of the
-  prefill.
+- **KV reuse across requests** (the bookmark): prefixes are kept in RAM and
+  on SSD (with a disk budget and write-rate ledger), so a long session resumes
+  where it left off instead of reading everything again.
 - **Tool-call checks**: tool calls are parsed and validated against the
   request's JSON schemas; malformed, duplicated or out-of-order calls trigger a
   bounded retry instead of reaching the client. (The retry instruction sent to
@@ -44,9 +47,9 @@ a stable machine, low SSD wear, then speed.
 2. Create an API key file (clients send it as a Bearer token):
 
    ```sh
-   mkdir -p ~/.config/gemma4-mac-engine
-   openssl rand -hex 32 > ~/.config/gemma4-mac-engine/api-key
-   chmod 600 ~/.config/gemma4-mac-engine/api-key
+   mkdir -p ~/.config/shiori-mlx
+   openssl rand -hex 32 > ~/.config/shiori-mlx/api-key
+   chmod 600 ~/.config/shiori-mlx/api-key
    ```
 
 3. Build the pinned runtime (installs `requirements.lock` into `.runtime/` and
@@ -74,7 +77,7 @@ Copy `engine.example.json` to `engine.json`, or set environment variables:
 |---|---|---|
 | `model` | `GEMMA4_MODEL` | `mlx-community/gemma-4-31b-it-8bit` |
 | `draft` | `GEMMA4_DRAFT` | `mlx-community/gemma-4-31B-it-assistant-bf16` |
-| `api_key_file` | `GEMMA4_API_KEY_FILE` | `~/.config/gemma4-mac-engine/api-key` |
+| `api_key_file` | `GEMMA4_API_KEY_FILE` | `~/.config/shiori-mlx/api-key` |
 | `port` | `GEMMA4_PORT` | `8801` |
 
 `model` and `draft` take a Hugging Face repo id (read from the local cache;
@@ -94,7 +97,7 @@ fine-tunes of the same architecture work too. After changing `model`, remove
 
 ```sh
 curl http://127.0.0.1:8801/v1/chat/completions \
-  -H "Authorization: Bearer $(cat ~/.config/gemma4-mac-engine/api-key)" \
+  -H "Authorization: Bearer $(cat ~/.config/shiori-mlx/api-key)" \
   -H "Content-Type: application/json" \
   -d '{"model": "gemma4", "messages": [{"role": "user", "content": "Hello"}]}'
 ```
