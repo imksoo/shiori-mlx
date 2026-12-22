@@ -20,6 +20,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-The files under runtime_overlay/ are modifications of, and additions to, oMLX
-(https://github.com/jundot/omlx) and are licensed under the Apache License 2.0.
-See runtime_overlay/README.md and third_party/omlx/LICENSE.
+Parts of server/mtp_options.py are adapted from an earlier module written as an
+addition to oMLX (https://github.com/jundot/omlx, Apache License 2.0).
+See third_party/omlx/LICENSE.

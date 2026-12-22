@@ -58,8 +58,8 @@ it and wrote a single-model engine that owns its KV state end to end.
   `fsync` and atomic replace.
 - **Fast decoding without the generic path.** MTP speculative decoding with the
   official Gemma 4 assistant drafter; the verify width grows from 4 to 16 while
-  drafts keep being accepted, with GQA and attention kernels specialised for
-  this model ([details](runtime_overlay/README.md)).
+  drafts keep being accepted. A verified block is projected once, and the
+  assistant's attention is fused for this model (`server/mtp_options.py`).
 - **Tool calls that can be trusted.** Stop tokens come from the model config;
   calls are parsed and validated against the request's JSON schemas;
   malformed, duplicated or out-of-order calls, repetition loops and incomplete
@@ -118,7 +118,7 @@ the switch, already tuned. Shiori: v3.9, 2026-12-20 to 12-22.
 - Apple Silicon Mac with **128 GB** unified memory. The server refuses to load
   the model with less than 78 GiB available and caps MLX at 60 GiB.
 - Python **3.11** (e.g. `brew install python@3.11`), Xcode command line tools
-  (`git`, `patch`, a C compiler for one package).
+  (`git`, a C compiler for one package).
 - About 40 GB of disk for the model and drafter, plus the SSD cache budget.
 
 ## Setup
@@ -138,8 +138,7 @@ the switch, already tuned. Shiori: v3.9, 2026-12-20 to 12-22.
    chmod 600 ~/.config/shiori-mlx/api-key
    ```
 
-3. Build the pinned runtime (installs `requirements.lock` into `.runtime/` and
-   applies `runtime_overlay/`):
+3. Build the pinned runtime (installs `requirements.lock` into `.runtime/`):
 
    ```sh
    python3.11 setup_runtime.py
@@ -194,7 +193,6 @@ curl http://127.0.0.1:8801/v1/chat/completions \
 |---|---|
 | `server/` | Server entry point, engine, KV storage, tool-call protocol |
 | `gemma_engine/` | Shared request model, validation, audits, settings |
-| `runtime_overlay/` | Patches and modules applied to oMLX 0.8.4 ([details](runtime_overlay/README.md)) |
 | `requirements.lock` | Exact package set of the tested runtime |
 
 ## Status
@@ -205,6 +203,5 @@ supported.
 
 ## License
 
-MIT, see [LICENSE](LICENSE). `runtime_overlay/` is Apache-2.0 as a modification
-of oMLX. Gemma 4 model weights are not included; follow the license of the
+MIT, see [LICENSE](LICENSE). Gemma 4 model weights are not included; follow the license of the
 checkpoint you use.

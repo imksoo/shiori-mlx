@@ -1,5 +1,5 @@
 # Exact package set of the tested runtime (Python 3.11, macOS arm64).
-# Installed with --no-deps by setup_runtime.py, then runtime_overlay/ is applied.
+# Installed with --no-deps by setup_runtime.py.
 
 addict==2.4.0
 annotated-doc==0.0.7
@@ -82,7 +82,6 @@ narwhals==2.29.0
 num2words==0.5.14
 numba==0.68.1
 numpy==2.3.5
-omlx @ git+https://github.com/jundot/omlx@v0.8.4
 onnxruntime==1.32.0
 openai-harmony==0.0.8
 opencv-python==5.1.0.95

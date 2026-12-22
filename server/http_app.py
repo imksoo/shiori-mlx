@@ -14,7 +14,7 @@ from conversation import complete
 from operations import expected_for
 import resend
 from gemma_engine import MODEL_ID
-from gemma_engine.api import Chat, controls
+from gemma_engine.request import Chat, controls
 from gemma_engine.validate_calls import OutputRejected
 from retry import PeriodicRejection
 from text_stream import DecodeRejected

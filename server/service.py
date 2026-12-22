@@ -55,7 +55,6 @@ def main():
     app=create(factory,key.decode('ascii'),metrics=root/'.data/metrics.jsonl',budget=budget)
     if args.mode=='check':
         load_tokenizer()
-        assert not any(m.startswith('omlx') for m in sys.modules)
         print('configured hosts',len(hosts),'routes',len(app.routes),'check OK')
         return
     import uvicorn
