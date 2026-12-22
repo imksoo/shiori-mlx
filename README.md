@@ -115,6 +115,10 @@ the switch, already tuned. Shiori: v3.9, 2026-12-20 to 12-22.
 
 ## Requirements
 
+> **Built and run on one 128 GB MacBook Pro (M5 Max).** I do not know how it
+> behaves with less memory: it has never been tried, and the limits in the code
+> are set for this machine.
+
 - Apple Silicon Mac with **128 GB** unified memory. The server refuses to load
   the model with less than 78 GiB available and caps MLX at 60 GiB.
 - Python **3.11** (e.g. `brew install python@3.11`), Xcode command line tools
