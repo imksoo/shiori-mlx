@@ -1,0 +1,10 @@
+# Local settings and state
+engine.json
+listen.json
+.runtime/
+.runtime-*/
+.data/
+.native-data/
+__pycache__/
+*.pyc
+.DS_Store

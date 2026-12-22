@@ -1,0 +1,6 @@
+{
+  "model": "mlx-community/gemma-4-31b-it-8bit",
+  "draft": "mlx-community/gemma-4-31B-it-assistant-bf16",
+  "api_key_file": "~/.config/gemma4-mac-engine/api-key",
+  "port": 8801
+}
