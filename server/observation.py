@@ -59,7 +59,8 @@ class Audit:
                      'lru_errors','nearby_skips','capacity_skips','budget_skips','invalid_reads',
                      'deferred','recovery_writes','read_ms','write_ms','errors',
                      'regret_events','regret_tokens','regret_budget_tokens','regret_defer_tokens',
-                     'regret_capacity_tokens','regret_nearby_tokens'):
+                     'regret_capacity_tokens','regret_nearby_tokens',
+                     'regret_evicted_tokens','regret_ram_tokens','regret_unload_tokens'):
             if name in current:
                 self.row['ssd_'+name] = current[name] - getattr(self,'_counters',{}).get(name,0)
 
